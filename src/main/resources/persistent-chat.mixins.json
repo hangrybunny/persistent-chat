@@ -3,7 +3,9 @@
   "package": "dev.liqw.persistentchat.mixin",
   "compatibilityLevel": "${java}",
   "mixins": [
-    "PlayerListMixin"
+    "PlayerInfoPacketAccessor",
+    "PlayerListMixin",
+    "ServerChatMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -48,6 +48,9 @@ dependencies {
 
     modImplementation("me.shedaniel.cloth:cloth-config-fabric:${property("cloth_config_version")}")
     modImplementation("com.terraformersmc:modmenu:${property("mod_menu_version")}")
+
+    testImplementation("org.junit.jupiter:junit-jupiter:5.13.4")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.13.4")
 }
 
 loom {
@@ -75,6 +78,8 @@ java {
 }
 
 tasks {
+    test { useJUnitPlatform() }
+
     processResources {
         fun MutableMap<String, String>.register(key: String, property: String) {
             val value: String = sc.properties[property]

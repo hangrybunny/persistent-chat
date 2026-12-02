@@ -1,0 +1,13 @@
+# Missed chat replay for vanilla clients
+
+Approved scope: Fabric Minecraft 26.3, offline mode with no authentication. Automatically send missed public chat and public system announcements to the returning player as individually addressed vanilla messages labelled `[Lịch sử]`; client installation is not required. The cutoff is the player's last disconnect. Show at most the latest 30 eligible messages total (chat and system combined), oldest first, and send nothing for first-time joins or an empty result. Persist the cutoff and history per world across clean restarts. Offline UUIDs identify names, not authenticated people; only public content is eligible.
+
+## Approaches
+
+- Replace the existing join payload with system messages using the old buffer. This leaves audience and filtering unknown, so reject it.
+- Keep a new bounded public history and offline UUID cutoffs, and use vanilla system messages to the returning player. This is the selected approach. Do not read or migrate the old buffer. Do not send the legacy history payload in parallel. Preserve the optional client's local history behavior.
+- Store a separate message queue per player. This duplicates public data and adds fan-out/storage without improving the agreed behavior.
+
+## Policy and operation
+
+Only replay normal global player chat and verified server-wide system announcements (including other players’ join/leave, death, advancements, and public admin announcements). Exclude action bars, private command responses, whispers, team/restricted chat, staff-only notifications, and replay output. Do not replay a player’s own join/leave notice to that player. Unknown/restricted or filtered text is not eligible. Use system packets for announcements and unsigned player-chat packets with the original UUID for player lines, so the vanilla client can still apply player-chat rules. Player chat replay is restricted to offline mode. Respect receiving player chat visibility and text-filtering requirements; omit replay when uncertain, and verify the actual capture path with Styled Chat installed before enabling it on the server. Persist plain text and do not retain click/hover actions. Use locally monotonic sequence numbers rather than wall-clock time for ordering. Consume the persisted disconnect cutoff on join before sending; if the server later crashes while that player is online, the next join must not replay from a stale prior session. If the previous server session did not close cleanly, clear its cutoffs. With no reliable cutoff, send nothing. Keep a shared replay window of the latest 30 public lines. After audience exclusions, the result may contain fewer than 30 lines. Use the existing Docker volume; no production deploy or world modifications in this task.
