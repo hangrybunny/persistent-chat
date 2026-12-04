@@ -1,9 +1,11 @@
 package dev.liqw.persistentchat;
 
 import dev.liqw.persistentchat.network.MessageBufferPayload;
+import dev.liqw.persistentchat.utils.ColoredNamePlaceholder;
 import dev.liqw.persistentchat.utils.MissedChatHistory;
 import dev.liqw.persistentchat.utils.VanillaReplay;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.minecraft.network.chat.Component;
@@ -33,6 +35,9 @@ public class PersistentChat implements ModInitializer {
         ServerLifecycleEvents.SERVER_STARTED.register(PersistentChat::openHistory);
         ServerLifecycleEvents.SERVER_STOPPING.register(server -> stopping = true);
         ServerLifecycleEvents.SERVER_STOPPED.register(server -> history = null);
+
+        // Placeholder API is optional; its classes are only referenced from ColoredNamePlaceholder.
+        if (FabricLoader.getInstance().isModLoaded("placeholder-api")) ColoredNamePlaceholder.register();
     }
 
     private static void openHistory(MinecraftServer server) {

@@ -1,2 +1,1 @@
-- added custom message tags
-- optimized save file size
+- added the `%persistentchat:colored_name%` placeholder: the player's name in an automatic color chosen from the account name (optional; needs Placeholder API, which Styled Chat bundles)

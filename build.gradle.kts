@@ -33,6 +33,7 @@ repositories {
 
     maven("https://maven.terraformersmc.com/releases") { name = "Terraformers" } // Mod Menu
     maven("https://maven.shedaniel.me") { name = "shedaniel" } // Cloth Config
+    strictMaven("https://maven.nucleoid.xyz", "Nucleoid", "eu.pb4") // Placeholder API
 }
 
 dependencies {
@@ -48,6 +49,8 @@ dependencies {
 
     modImplementation("me.shedaniel.cloth:cloth-config-fabric:${property("cloth_config_version")}")
     modImplementation("com.terraformersmc:modmenu:${property("mod_menu_version")}")
+    // Optional at runtime: provided by Styled Chat or a standalone Placeholder API install. Not bundled.
+    modCompileOnly("eu.pb4:placeholder-api:${property("placeholder_api_version")}")
 
     testImplementation("org.junit.jupiter:junit-jupiter:5.13.4")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.13.4")
